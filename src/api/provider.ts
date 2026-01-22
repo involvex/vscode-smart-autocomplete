@@ -23,4 +23,5 @@ export interface IProvider {
   ): Promise<ICompletionResult>;
 
   fetchModels?(): Promise<string[]>;
+  validateApiKey?(key: string): Promise<boolean>;
 }

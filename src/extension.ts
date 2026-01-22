@@ -87,23 +87,42 @@ export function activate(context: vscode.ExtensionContext) {
   const setKeyDisposable = vscode.commands.registerCommand(
     "involvex-smart-autocomplete.setApiKey",
     async () => {
-      const provider = await vscode.window.showQuickPick(
+      const providerId = await vscode.window.showQuickPick(
         ["openai", "anthropic", "gemini", "openrouter"],
         {
           placeHolder: "Select provider to set API Key for",
         },
       );
-      if (!provider) {
+      if (!providerId) {
         return;
       }
 
       const key = await vscode.window.showInputBox({
-        placeHolder: `Enter API Key for ${provider}`,
+        placeHolder: `Enter API Key for ${providerId}`,
         password: true,
+        validateInput: async value => {
+          if (!value) {
+            return "API Key cannot be empty";
+          }
+
+          // Check if provider supports validation
+          const providerInstance = providerManager.getProvider(providerId);
+          if (providerInstance && providerInstance.validateApiKey) {
+            vscode.window.setStatusBarMessage("Validating API Key...", 2000);
+            const isValid = await providerInstance.validateApiKey!(value); // Force unwrap as we checked existence
+            if (!isValid) {
+              return "Invalid API Key or connection failed.";
+            }
+          }
+          return null;
+        },
       });
+
       if (key) {
-        await context.secrets.store(`involvex.${provider}.apiKey`, key);
-        vscode.window.showInformationMessage(`API Key for ${provider} saved.`);
+        await context.secrets.store(`involvex.${providerId}.apiKey`, key);
+        vscode.window.showInformationMessage(
+          `API Key for ${providerId} validated and saved.`,
+        );
       }
     },
   );

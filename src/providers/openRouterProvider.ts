@@ -99,4 +99,21 @@ export class OpenRouterProvider implements IProvider {
       return [];
     }
   }
+
+  async validateApiKey(key: string): Promise<boolean> {
+    try {
+      // We can validation by trying to fetch models with the provided key
+      const testOpenai = new OpenAI({
+        apiKey: key,
+        baseURL: "https://openrouter.ai/api/v1",
+        dangerouslyAllowBrowser: true,
+        defaultHeaders: { "X-Title": "Involvex Validation" },
+      });
+      await testOpenai.models.list();
+      return true;
+    } catch (e) {
+      console.warn("API Key validation failed:", e);
+      return false;
+    }
+  }
 }
