@@ -1,7 +1,7 @@
 {
   "name": "involvex-smart-autocomplete",
   "displayName": "Involvex Smart Autocomplete",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "Smart Autocomplete for VsCode",
   "categories": [
     "Other"
