@@ -6,6 +6,10 @@
   "categories": [
     "Other"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/involvex/vscode-smart-autocomplete"
+  },
   "author": {
     "name": "Involvex"
   },
@@ -18,11 +22,10 @@
     "format:check": "prettier --check .",
     "lint": "eslint src",
     "lint:fix": "eslint src --fix",
-    "package": "bun run format && bun run typecheck && bun run lint:fix && bun run esbuild.js --production && vsce pack -o dist",
+    "package": "bun run compile && vsce pack -o dist",
     "pretest": "bun run compile-tests && bun run compile && bun run lint",
     "test": "vscode-test",
     "typecheck": "tsc --noEmit",
-    "vscode:prepublish": "bun run package",
     "watch": "npm-run-all -p watch:*",
     "watch:esbuild": "bun run esbuild.js --watch",
     "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",

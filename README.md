@@ -1,38 +1,65 @@
-# involvex-smart-autocomplete README
+# Involvex Smart Autocomplete
 
-This is the README for your extension "involvex-smart-autocomplete". After writing up a brief description, we recommend including the following sections.
+**Involvex Smart Autocomplete** is a cutting-edge VS Code extension that delivers intelligent, context-aware tab completions by dynamically integrating multiple AI models and providers.
 
-## Features
+Whether you rely on powerful cloud models like **OpenAI** and **Anthropic** or prefer privacy-focused **local LLMs** (via Ollama, LM Studio), this extension adapts to your workflow, learns your patterns, and helps you code faster.
 
-Smart Autocomplete for VsCode using AI
+## 🚀 Features
 
-## Requirements
+### 🧠 Adaptive Intelligence
 
-Api Key for Gemini, Ollama, Openrouter, or any other AI model
+- **Multi-Context Awareness**: analyzes your active file, cursor position, syntax, and project structure.
+- **Project-Wide Analysis**: Understands cross-file dependencies and repository conventions.
+- **Git Awareness**: Prioritizes completions relevant to recent changes and active branches.
 
-## Extension Settings
+### 🔌 Provider Agnostic
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+- **Seamless Switching**: Toggle between OpenAI, Anthropic, Gemini, Mistral, and Local LLMs instantly.
+- **Fallback Mechanisms**: Automatically switches providers if one hits rate limits or goes down.
+- **Local-First Support**: First-class support for `llama.cpp`, Ollama, and LM Studio.
 
-For example:
+### ⚡ Performance & Privacy
 
-This extension contributes the following settings:
+- **Smart Caching**: Caches frequent requests to minimize latency and cost.
+- **Privacy Controls**: Opt-in telemetry. Your code stays yours.
+- **Debounced Triggers**: Auto-activates only in high-confidence scenarios to avoid distraction.
 
-- `myExtension.enable`: Enable/disable this extension.
-- `myExtension.thing`: Set to `blah` to do something.
+## 🛠️ Tech Stack using Bun
 
-## Known Issues
+This project is built using **Bun** for fast dependency management and scripting.
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+- **Funtion**: VS Code Extension API & LSP
+- **Inference**: WebAssembly & HTTP Streaming
+- **Language**: TypeScript
 
-## Release Notes
+## 📦 Installation
 
-Users appreciate release notes as you update your extension.
+1. Install the extension from the VS Code Marketplace.
+2. Open your project.
+3. Configure your API keys in the extension settings.
+4. Start coding!
 
-## Following extension guidelines
+## 📖 Documentation
 
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
+- [Setup Guide](./docs/setup.md) - Installation and initial configuration.
+- [Provider Configuration](./docs/providers.md) - How to set up OpenAI, Anthropic, and Local models.
+- [Prompt Engineering](./docs/prompts.md) - Customize system prompts and templates.
 
-- [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
+## ⌨️ Commands
 
-**Enjoy!**
+- `Smart Autocomplete: Toggle Status` - Enable/Disable the extension.
+- `Smart Autocomplete: Switch Provider` - Quickly change active AI provider.
+- `Smart Autocomplete: Clear Cache` - Reset learned patterns and cache.
+
+## 🤝 Contributing
+
+We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
+
+1. Clone the repository.
+2. Run `bun install`.
+3. Run `bun run compile`.
+4. Press `F5` to start debugging.
+
+## 📄 License
+
+MIT
