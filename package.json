@@ -16,14 +16,15 @@
   "main": "./dist/extension.js",
   "scripts": {
     "changelog": "conventional-changelog -p angular -i CHANGELOG.md -s -r 0",
-    "compile": "bun run format && bun run typecheck && bun run lint && bun run esbuild.js",
+    "checks": "run-p typecheck lint",
+    "compile": "bun run format && bun run checks && bun run esbuild.js",
     "compile-tests": "tsc -p . --outDir out",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint src",
     "lint:fix": "eslint src --fix",
     "package": "bun run compile && vsce pack -o dist",
-    "pretest": "bun run compile-tests && bun run compile && bun run lint",
+    "pretest": "bun run compile-tests && bun run checks",
     "test": "vscode-test",
     "typecheck": "tsc --noEmit",
     "watch": "npm-run-all -p watch:*",
@@ -37,11 +38,38 @@
         "command": "involvex-smart-autocomplete.helloWorld",
         "title": "Hello World"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Involvex Smart Autocomplete",
+      "properties": {
+        "involvex.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable the extension."
+        },
+        "involvex.provider": {
+          "type": "string",
+          "default": "openai",
+          "enum": [
+            "openai",
+            "anthropic",
+            "gemini",
+            "ollama"
+          ],
+          "description": "Select the AI provider to use."
+        },
+        "involvex.prompts.system": {
+          "type": "string",
+          "default": "You are an expert coding assistant. Provide high-quality, efficient code completions based on the provided context. Do not include markdown formatting or explanations, just the code.",
+          "description": "System prompt for the AI model."
+        }
+      }
+    }
   },
   "activationEvents": [],
   "dependencies": {
-    "conventional-changelog-cli": "^5.0.0"
+    "conventional-changelog-cli": "^5.0.0",
+    "openai": "^6.16.0"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.10",
