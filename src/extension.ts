@@ -1,10 +1,9 @@
-// The module 'vscode' contains the VS Code extensibility API
-// Import the module and reference it with the alias vscode in your code below
 import { AnthropicProvider } from "./providers/anthropicProvider";
 import { ProviderManager } from "./services/providerManager";
 import { OpenAIProvider } from "./providers/openaiProvider";
 import { OllamaProvider } from "./providers/ollamaProvider";
 import { GeminiProvider } from "./providers/geminiProvider";
+import { ContextService } from "./services/contextService";
 import { ConfigManager } from "./services/configManager";
 import * as vscode from "vscode";
 
@@ -66,28 +65,22 @@ export function activate(context: vscode.ExtensionContext) {
       // Test completion trigger manually
       const editor = vscode.window.activeTextEditor;
       if (editor) {
-        const result = await providerManager.generateCompletions(
-          {
-            activeFileContent: editor.document.getText(),
-            cursorPosition: editor.selection.active,
-            precedingText: editor.document.getText(
-              new vscode.Range(
-                new vscode.Position(0, 0),
-                editor.selection.active,
-              ),
-            ),
-            followingText: "",
-            languageId: editor.document.languageId,
-          },
-          new vscode.CancellationTokenSource().token,
-        );
+        const contextService = new ContextService();
+        const context = contextService.getContext();
 
-        if (result && result.items.length > 0) {
-          vscode.window.showInformationMessage(
-            `Completion: ${result.items[0]}`,
+        if (context) {
+          const result = await providerManager.generateCompletions(
+            context,
+            new vscode.CancellationTokenSource().token,
           );
-        } else {
-          vscode.window.showInformationMessage("No completion generated.");
+
+          if (result && result.items.length > 0) {
+            vscode.window.showInformationMessage(
+              `Completion using ${result.provider}: ${result.items[0]}`,
+            );
+          } else {
+            vscode.window.showInformationMessage("No completion generated.");
+          }
         }
       }
     },
