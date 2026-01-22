@@ -10,6 +10,10 @@
     "type": "git",
     "url": "https://github.com/involvex/vscode-smart-autocomplete"
   },
+  "funding": {
+    "type": "url",
+    "url": "https://paypal.me/involvex"
+  },
   "author": {
     "name": "Involvex"
   },
@@ -68,6 +72,8 @@
   },
   "activationEvents": [],
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.71.2",
+    "@google/generative-ai": "^0.24.1",
     "conventional-changelog-cli": "^5.0.0",
     "openai": "^6.16.0"
   },
@@ -89,5 +95,13 @@
   },
   "engines": {
     "vscode": "^1.108.1"
+  },
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1e2024",
+    "theme": "dark"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/involvex"
   }
 }

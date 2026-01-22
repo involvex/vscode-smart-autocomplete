@@ -1,7 +1,10 @@
 // The module 'vscode' contains the VS Code extensibility API
 // Import the module and reference it with the alias vscode in your code below
+import { AnthropicProvider } from "./providers/anthropicProvider";
 import { ProviderManager } from "./services/providerManager";
 import { OpenAIProvider } from "./providers/openaiProvider";
+import { OllamaProvider } from "./providers/ollamaProvider";
+import { GeminiProvider } from "./providers/geminiProvider";
 import { ConfigManager } from "./services/configManager";
 import * as vscode from "vscode";
 
@@ -19,7 +22,14 @@ export function activate(context: vscode.ExtensionContext) {
   // The commandId parameter must match the command field in package.json
   const providerManager = new ProviderManager();
   const openaiProvider = new OpenAIProvider(context);
+  const anthropicProvider = new AnthropicProvider(context);
+  const geminiProvider = new GeminiProvider(context);
+  const ollamaProvider = new OllamaProvider(context);
+
   providerManager.registerProvider(openaiProvider);
+  providerManager.registerProvider(anthropicProvider);
+  providerManager.registerProvider(geminiProvider);
+  providerManager.registerProvider(ollamaProvider);
   providerManager.setActiveProvider(ConfigManager.provider);
 
   // Register Set API Key command
