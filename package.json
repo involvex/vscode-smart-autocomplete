@@ -46,6 +46,10 @@
       {
         "command": "involvex-smart-autocomplete.selectModel",
         "title": "Smart Autocomplete: Select Model"
+      },
+      {
+        "command": "involvex-smart-autocomplete.setApiKey",
+        "title": "Smart Autocomplete: Set API Key"
       }
     ],
     "configuration": {
