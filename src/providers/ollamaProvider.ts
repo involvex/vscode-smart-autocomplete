@@ -19,12 +19,8 @@ export class OllamaProvider implements IProvider {
     context: ICompletionContext,
     token: vscode.CancellationToken,
   ): Promise<ICompletionResult> {
-    const config = ConfigManager.getConfiguration();
-    const endpoint = config.get(
-      "involvex.ollama.endpoint",
-      "http://localhost:11434",
-    );
-    const model = config.get("involvex.ollama.model", "codellama");
+    const endpoint = ConfigManager.ollamaEndpoint;
+    const model = ConfigManager.ollamaModel;
 
     const prompt = `Complete the following ${context.languageId} code:\n${context.precedingText}`;
 

@@ -23,6 +23,32 @@ export class ConfigManager {
       .get("gemini.model", "gemini-1.5-flash");
   }
 
+  static get openaiApiKey(): string | undefined {
+    return vscode.workspace.getConfiguration("involvex").get("openai.apiKey");
+  }
+
+  static get anthropicApiKey(): string | undefined {
+    return vscode.workspace
+      .getConfiguration("involvex")
+      .get("anthropic.apiKey");
+  }
+
+  static get geminiApiKey(): string | undefined {
+    return vscode.workspace.getConfiguration("involvex").get("gemini.apiKey");
+  }
+
+  static get ollamaEndpoint(): string {
+    return vscode.workspace
+      .getConfiguration("involvex")
+      .get("ollama.endpoint", "http://localhost:11434");
+  }
+
+  static get ollamaModel(): string {
+    return vscode.workspace
+      .getConfiguration("involvex")
+      .get("ollama.model", "codellama");
+  }
+
   static getConfiguration() {
     return vscode.workspace.getConfiguration("involvex");
   }

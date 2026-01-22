@@ -18,6 +18,10 @@ export class GeminiProvider implements IProvider {
   }
 
   async getApiKey(): Promise<string | undefined> {
+    const configKey = ConfigManager.geminiApiKey;
+    if (configKey && configKey.trim().length > 0) {
+      return configKey;
+    }
     return await this.context.secrets.get("involvex.gemini.apiKey");
   }
 

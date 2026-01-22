@@ -18,6 +18,10 @@ export class OpenAIProvider implements IProvider {
   }
 
   async getApiKey(): Promise<string | undefined> {
+    const configKey = ConfigManager.openaiApiKey;
+    if (configKey && configKey.trim().length > 0) {
+      return configKey;
+    }
     return await this.context.secrets.get("involvex.openai.apiKey");
   }
 

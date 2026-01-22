@@ -81,6 +81,31 @@
             "gemini-2.5-flash-lite"
           ],
           "description": "Select the specific Gemini model version."
+        },
+        "involvex.openai.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API Key (Leave empty to use 'Set API Key' command for secure storage)."
+        },
+        "involvex.anthropic.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Anthropic API Key (Leave empty to use 'Set API Key' command for secure storage)."
+        },
+        "involvex.gemini.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Gemini API Key (Leave empty to use 'Set API Key' command for secure storage)."
+        },
+        "involvex.ollama.endpoint": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Endpoint URL for Ollama service."
+        },
+        "involvex.ollama.model": {
+          "type": "string",
+          "default": "codellama",
+          "description": "Model name for Ollama to use."
         }
       }
     }
