@@ -49,6 +49,24 @@ export class ConfigManager {
       .get("ollama.model", "codellama");
   }
 
+  static get openrouterModel(): string {
+    return vscode.workspace
+      .getConfiguration("involvex")
+      .get("openrouter.model", "codellama");
+  }
+
+  static get openRouterApiKey(): string | undefined {
+    return vscode.workspace
+      .getConfiguration("involvex")
+      .get("openrouter.apiKey");
+  }
+
+  static get openRouterModel(): string {
+    return vscode.workspace
+      .getConfiguration("involvex")
+      .get("openrouter.model", "openai/gpt-3.5-turbo");
+  }
+
   static getConfiguration() {
     return vscode.workspace.getConfiguration("involvex");
   }

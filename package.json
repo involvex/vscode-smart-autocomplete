@@ -42,6 +42,10 @@
       {
         "command": "involvex-smart-autocomplete.helloWorld",
         "title": "Hello World"
+      },
+      {
+        "command": "involvex-smart-autocomplete.selectModel",
+        "title": "Smart Autocomplete: Select Model"
       }
     ],
     "configuration": {
@@ -52,6 +56,11 @@
           "default": true,
           "description": "Enable/disable the extension."
         },
+        "involvex.checkConflicts": {
+          "type": "boolean",
+          "default": true,
+          "description": "Check for conflicting extensions (e.g., GitHub Copilot) on startup."
+        },
         "involvex.provider": {
           "type": "string",
           "default": "openai",
@@ -59,7 +68,8 @@
             "openai",
             "anthropic",
             "gemini",
-            "ollama"
+            "ollama",
+            "openrouter"
           ],
           "description": "Select the AI provider to use."
         },
@@ -106,6 +116,16 @@
           "type": "string",
           "default": "codellama",
           "description": "Model name for Ollama to use."
+        },
+        "involvex.openrouter.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenRouter API Key (Leave empty to use 'Set API Key' command for secure storage)."
+        },
+        "involvex.openrouter.model": {
+          "type": "string",
+          "default": "openai/gpt-3.5-turbo",
+          "description": "Model ID for OpenRouter (e.g., 'anthropic/claude-3-opus')."
         }
       }
     }

@@ -21,4 +21,6 @@ export interface IProvider {
     context: ICompletionContext,
     token: vscode.CancellationToken,
   ): Promise<ICompletionResult>;
+
+  fetchModels?(): Promise<string[]>;
 }

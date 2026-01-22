@@ -1,3 +1,4 @@
+import { OpenRouterProvider } from "./providers/openRouterProvider";
 import { AnthropicProvider } from "./providers/anthropicProvider";
 import { CompletionService } from "./services/completionService";
 import { ProviderManager } from "./services/providerManager";
@@ -17,6 +18,37 @@ export function activate(context: vscode.ExtensionContext) {
     'Congratulations, your extension "involvex-smart-autocomplete" is now active!',
   );
 
+  // Check for conflicts
+  const config = vscode.workspace.getConfiguration("involvex");
+  if (config.get("checkConflicts", true)) {
+    const conflicts = [
+      "GitHub.copilot",
+      "supermaven.supermaven",
+      "TabNine.tabnine-vscode",
+    ];
+    const foundConflicts = conflicts.filter(id =>
+      vscode.extensions.getExtension(id),
+    );
+
+    if (foundConflicts.length > 0) {
+      vscode.window
+        .showWarningMessage(
+          `Detected conflicting extensions: ${foundConflicts.join(", ")}. smart-autocomplete might clash with them.`,
+          "Disable Checking",
+          "Ignore",
+        )
+        .then(selection => {
+          if (selection === "Disable Checking") {
+            config.update(
+              "checkConflicts",
+              false,
+              vscode.ConfigurationTarget.Global,
+            );
+          }
+        });
+    }
+  }
+
   // The command has been defined in the package.json file
   // Now provide the implementation of the command with registerCommand
   // The commandId parameter must match the command field in package.json
@@ -30,6 +62,10 @@ export function activate(context: vscode.ExtensionContext) {
   providerManager.registerProvider(anthropicProvider);
   providerManager.registerProvider(geminiProvider);
   providerManager.registerProvider(ollamaProvider);
+
+  const openRouterProvider = new OpenRouterProvider(context);
+  providerManager.registerProvider(openRouterProvider);
+
   providerManager.setActiveProvider(ConfigManager.provider);
 
   const contextService = new ContextService();
@@ -52,7 +88,7 @@ export function activate(context: vscode.ExtensionContext) {
     "involvex-smart-autocomplete.setApiKey",
     async () => {
       const provider = await vscode.window.showQuickPick(
-        ["openai", "anthropic", "gemini"],
+        ["openai", "anthropic", "gemini", "openrouter"],
         {
           placeHolder: "Select provider to set API Key for",
         },
@@ -73,6 +109,84 @@ export function activate(context: vscode.ExtensionContext) {
   );
 
   context.subscriptions.push(setKeyDisposable);
+
+  // Register Select Model command
+  const selectModelDisposable = vscode.commands.registerCommand(
+    "involvex-smart-autocomplete.selectModel",
+    async () => {
+      const activeProviderId = providerManager.getActiveProviderId();
+      if (!activeProviderId) {
+        vscode.window.showErrorMessage("No active provider selected.");
+        return;
+      }
+
+      const provider = providerManager.getProvider(activeProviderId);
+      if (!provider || !provider.fetchModels) {
+        vscode.window.showInformationMessage(
+          `Provider ${activeProviderId} does not support fetching models dynamically.`,
+        );
+        return;
+      }
+
+      try {
+        const models = await vscode.window.withProgress(
+          {
+            location: vscode.ProgressLocation.Notification,
+            title: `Fetching models for ${provider.name}...`,
+            cancellable: false,
+          },
+          async () => {
+            return await provider!.fetchModels!();
+          },
+        );
+
+        if (!models || models.length === 0) {
+          vscode.window.showWarningMessage("No models found.");
+          return;
+        }
+
+        const selectedModel = await vscode.window.showQuickPick(models, {
+          placeHolder: `Select a model for ${provider.name}`,
+        });
+
+        if (selectedModel) {
+          // Update configuration based on provider
+          const config = vscode.workspace.getConfiguration("involvex");
+          if (activeProviderId === "openrouter") {
+            await config.update(
+              "openrouter.model",
+              selectedModel,
+              vscode.ConfigurationTarget.Global,
+            );
+          } else if (activeProviderId === "ollama") {
+            await config.update(
+              "ollama.model",
+              selectedModel,
+              vscode.ConfigurationTarget.Global,
+            );
+          } else if (activeProviderId === "gemini") {
+            await config.update(
+              "gemini.model",
+              selectedModel,
+              vscode.ConfigurationTarget.Global,
+            );
+          } else if (activeProviderId === "openai") {
+            // OpenAI provider hardcoded model in current implementation, might need update if we want it dynamic
+            vscode.window.showInformationMessage(
+              "OpenAI model selection is currently generic (gpt-3.5-turbo). Config update skipped.",
+            );
+            return;
+          }
+          vscode.window.showInformationMessage(`Model set to ${selectedModel}`);
+        }
+      } catch (error) {
+        vscode.window.showErrorMessage(
+          `Failed to fetch models: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+    },
+  );
+  context.subscriptions.push(selectModelDisposable);
 
   // Register HelloWorld (keep or remove?)
   const disposable = vscode.commands.registerCommand(
