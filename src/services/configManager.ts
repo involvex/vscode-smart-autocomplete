@@ -17,6 +17,12 @@ export class ConfigManager {
       .get("prompts.system", "");
   }
 
+  static get geminiModel(): string {
+    return vscode.workspace
+      .getConfiguration("involvex")
+      .get("gemini.model", "gemini-1.5-flash");
+  }
+
   static getConfiguration() {
     return vscode.workspace.getConfiguration("involvex");
   }

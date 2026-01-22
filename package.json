@@ -66,6 +66,20 @@
           "type": "string",
           "default": "You are an expert coding assistant. Provide high-quality, efficient code completions based on the provided context. Do not include markdown formatting or explanations, just the code.",
           "description": "System prompt for the AI model."
+        },
+        "involvex.gemini.model": {
+          "type": "string",
+          "default": "gemini-1.5-flash",
+          "enum": [
+            "gemini-1.5-flash",
+            "gemini-1.5-pro",
+            "gemini-2.0-flash-exp",
+            "gemini-3.5-flash-preview",
+            "gemini-3.5-pro",
+            "gemini-2.5-flash",
+            "gemini-2.5-flash-lite"
+          ],
+          "description": "Select the specific Gemini model version."
         }
       }
     }

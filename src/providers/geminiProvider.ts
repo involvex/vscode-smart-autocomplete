@@ -39,10 +39,11 @@ export class GeminiProvider implements IProvider {
 
     // TODO: Improve prompt engineering for Gemini
     const systemInstruction = ConfigManager.systemPrompt;
+    const modelName = ConfigManager.geminiModel;
 
-    // Gemini 1.5 models support system instructions
+    // Gemini models support system instructions
     const model = this.genAI.getGenerativeModel({
-      model: "gemini-1.5-flash",
+      model: modelName,
       systemInstruction: systemInstruction,
     });
 
