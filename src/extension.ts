@@ -1,4 +1,5 @@
 import { AnthropicProvider } from "./providers/anthropicProvider";
+import { CompletionService } from "./services/completionService";
 import { ProviderManager } from "./services/providerManager";
 import { OpenAIProvider } from "./providers/openaiProvider";
 import { OllamaProvider } from "./providers/ollamaProvider";
@@ -30,6 +31,21 @@ export function activate(context: vscode.ExtensionContext) {
   providerManager.registerProvider(geminiProvider);
   providerManager.registerProvider(ollamaProvider);
   providerManager.setActiveProvider(ConfigManager.provider);
+
+  const contextService = new ContextService();
+  const completionService = new CompletionService(
+    providerManager,
+    contextService,
+  );
+
+  const completionProvider =
+    vscode.languages.registerInlineCompletionItemProvider(
+      { pattern: "**" },
+      completionService,
+    );
+
+  context.subscriptions.push(completionProvider);
+  context.subscriptions.push(completionService);
 
   // Register Set API Key command
   const setKeyDisposable = vscode.commands.registerCommand(

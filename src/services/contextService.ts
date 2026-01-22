@@ -17,21 +17,24 @@ export class ContextService {
     // Get the full content
     const activeFileContent = document.getText();
 
-    // Get text before cursor (up to a reasonable limit to avoid huge payload if not needed,
-    // though for now we take context as mostly preceding)
-    // For many LLMs, we want a window around the cursor.
-    // Let's grab the whole document for now, as the providers will decide how to slice it or the prompt template will.
-    // But `precedingText` is specifically requested in the interface.
+    // Get text before cursor (up to a reasonable limit to avoid huge payload)
+    // Most models have a context window. Let's send ~2000 lines or ~80k chars max for now,
+    // or better yet, just slice the text.
+    const MAX_CONTEXT_CHARS = 10000; // Conservative limit for speed/cost
+
+    const offset = document.offsetAt(position);
+    const startOffset = Math.max(0, offset - MAX_CONTEXT_CHARS);
+    const endOffset = Math.min(
+      document.getText().length,
+      offset + MAX_CONTEXT_CHARS,
+    );
 
     const precedingText = document.getText(
-      new vscode.Range(new vscode.Position(0, 0), position),
+      new vscode.Range(document.positionAt(startOffset), position),
     );
 
     const followingText = document.getText(
-      new vscode.Range(
-        position,
-        document.lineAt(document.lineCount - 1).range.end,
-      ),
+      new vscode.Range(position, document.positionAt(endOffset)),
     );
 
     return {
