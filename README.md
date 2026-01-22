@@ -4,6 +4,15 @@
 
 Whether you rely on powerful cloud models like **OpenAI** and **Anthropic** or prefer privacy-focused **local LLMs** (via Ollama, LM Studio), this extension adapts to your workflow, learns your patterns, and helps you code faster.
 
+<div align="center">
+    <a href="https://marketplace.visualstudio.com/items?itemName=involvex.involvex-smart-autocomplete">
+        <img src="https://img.shields.io/visual-studio-marketplace/v/involvex.involvex-smart-autocomplete?style=for-the-badge&label=VS%20Code%20Marketplace&logo=visual-studio-code" alt="Visual Studio Marketplace" />
+    </a>
+    <a href="https://open-vsx.org/extension/involvex/involvex-smart-autocomplete">
+        <img src="https://img.shields.io/open-vsx/v/involvex/involvex-smart-autocomplete?style=for-the-badge&label=Open%20VSX%20Registry&logo=eclipse-ide" alt="Open VSX Registry" />
+    </a>
+</div>
+
 ## 🚀 Features
 
 ### 🧠 Adaptive Intelligence
