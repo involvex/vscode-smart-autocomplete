@@ -28,7 +28,7 @@
     "format:check": "prettier --check .",
     "lint": "eslint src",
     "lint:fix": "eslint src --fix",
-    "package": "vsce pack -o dist",
+    "package": "bun run changelog && vsce pack -o dist",
     "pretest": "bun run compile-tests && bun run checks",
     "test": "vscode-test",
     "typecheck": "tsc --noEmit",

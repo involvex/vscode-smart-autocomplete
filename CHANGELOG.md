@@ -1,3 +1,19 @@
+## [0.0.5](https://github.com/involvex/vscode-smart-autocomplete/compare/v0.0.4...v0.0.5) (2026-01-22)
+
+### Documentation
+
+- **changelog:** update changelog with new features and breaking changes ([7dd95f2](https://github.com/involvex/vscode-smart-autocomplete/commit/7dd95f222decbee865a906ace2ca3bb30c4bcf6b))
+
+### Tests
+
+- add provider manager tests and update extension tests ([97d8189](https://github.com/involvex/vscode-smart-autocomplete/commit/97d81895f4472f147bc0b164919744e7dea186d7))
+
+### BREAKING CHANGES
+
+- Extension test suite renamed from "Extension Test Suite" to
+  "Extension Integration Suite" with expanded test coverage
+- **changelog:** API key validation is now performed before saving
+
 ## [0.0.4](https://github.com/involvex/vscode-smart-autocomplete/compare/v0.0.3...v0.0.4) (2026-01-22)
 
 ### Features
