@@ -1,3 +1,13 @@
+## [0.0.6](https://github.com/involvex/vscode-smart-autocomplete/compare/v0.0.5...v0.0.6) (2026-01-22)
+
+### Documentation
+
+- **changelog:** update changelog with new features and breaking changes ([c676ba3](https://github.com/involvex/vscode-smart-autocomplete/commit/c676ba3299cc89f60752eeb8bee449795ea2767b))
+
+### BREAKING CHANGES
+
+- **changelog:** Extension test suite renamed from "Extension Test Suite" to "Extension Integration Suite" with expanded test coverage
+
 ## [0.0.5](https://github.com/involvex/vscode-smart-autocomplete/compare/v0.0.4...v0.0.5) (2026-01-22)
 
 ### Documentation
